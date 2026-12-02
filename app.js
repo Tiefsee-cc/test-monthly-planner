@@ -740,8 +740,7 @@ function openQueueReceipt(ticket) {
     : "待安排";
   queueReceiptRequester.textContent = `取号人：${ticket.requester || "未填写"}`;
   queueReceiptTask.textContent = `测试事项：${ticket.taskName}`;
-  queueReceiptCancel.hidden = ticket.status === "cancelled" ||
-    Boolean(QUEUE_CONFIG.queueUrl && ticket.status !== "scheduled" && !queueCancelToken(ticket.id));
+  queueReceiptCancel.hidden = !["pending", "scheduled"].includes(ticket.status);
   queueReceiptMove.hidden = ticket.status !== "scheduled" || (!QUEUE_CONFIG.queueUrl && !CAN_EDIT);
   queueReceiptCancel.disabled = false;
   queueReceiptCancel.dataset.ticketId = ticket.id;
